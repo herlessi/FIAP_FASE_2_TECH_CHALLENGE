@@ -1,0 +1,40 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: backend-fiap-fase2
+  labels:
+    app: backend-fiap-fase2
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: backend-fiap-fase2
+  template:
+    metadata:
+      labels:
+        app: backend-fiap-fase2
+    spec:
+      containers:
+        - name: backend-fiap-fase2
+          image: herlessi/backend-fiap-fase2:latest
+          imagePullPolicy: Never
+          ports:
+            - containerPort: 8080
+          # env:
+          #   - name: DATABASE_URL
+          #     valueFrom:
+          #       secretKeyRef:
+          #         name: todolist-db-secret
+          #         key: database-url
+          #   - name: JWT_SECRET
+          #     valueFrom:
+          #       secretKeyRef:
+          #         name: todolist-jwt-secret
+          #         key: jwt-secret
+          resources:
+            requests:
+              memory: "256Mi"
+              cpu: "500m"
+            limits:
+              memory: "512Mi"
+              cpu: "1"
