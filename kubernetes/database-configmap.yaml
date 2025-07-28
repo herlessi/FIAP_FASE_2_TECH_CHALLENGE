@@ -1,8 +1,0 @@
-apiVersion: v1
-kind: ConfigMap
-metadata:
-  name: database-backend-fiap-fase2
-data:
-  POSTGRES_INITIAL_DB: postgres
-  POSTGRES_DB: fiap_loja
-  POSTGRES_USER: postgres

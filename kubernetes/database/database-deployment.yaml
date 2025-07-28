@@ -1,18 +1,18 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: database-backend-fiap-fase2
+  name: database-fiap-fase2
   labels:
-    app: database-backend-fiap-fase2
+    app: database-fiap-fase2
 spec:
   replicas: 1
   selector:
     matchLabels:
-      app: database-backend-fiap-fase2
+      app: database-fiap-fase2
   template:
     metadata:
       labels:
-        app: database-backend-fiap-fase2
+        app: database-fiap-fase2
     spec:
       containers:
         - name: backend-fiap-fase2
@@ -23,12 +23,12 @@ spec:
             - name: POSTGRES_DB
               valueFrom:
                 configMapKeyRef:
-                  name: database-backend-fiap-fase2
-                  key: POSTGRES_INITIAL_DB
+                  name: database-fiap-fase2
+                  key: POSTGRES_DB
             - name: POSTGRES_USER
               valueFrom:
                 configMapKeyRef:
-                  name: database-backend-fiap-fase2
+                  name: database-fiap-fase2
                   key: POSTGRES_USER
             - name: POSTGRES_PASSWORD
               valueFrom:
@@ -38,6 +38,8 @@ spec:
           volumeMounts:
             - mountPath: /var/lib/postgresql/data
               name: postgres-storage
+            - name: db-init-volume
+              mountPath: /docker-entrypoint-initdb.d
           resources:
             requests:
               memory: "256Mi"
@@ -49,3 +51,6 @@ spec:
         - name: postgres-storage
           persistentVolumeClaim:
             claimName: postgres-pvc
+        - name: db-init-volume
+          configMap:
+            name: db-init-script

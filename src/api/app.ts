@@ -43,9 +43,6 @@ const express = require('express');
 const bodyParser = require('body-parser');
 const cors = require('cors');
 
-const iniciarDB = require('../infra/scripts/iniciarDB');
-
-
 const app = express();
 // carregado via docker compose
 const PORT = process.env.PORTA;
@@ -56,6 +53,8 @@ app.use(bodyParser.json());
 app.use(bodyParser.urlencoded({ extended: true }));
 
 // Rotas
+app.use('/health', require('./routes/health'));
+
 const authrepo:IRepository = new CustomerRepositoryPG()
 const authCtrl:AuthController = new AuthController(authrepo)
 app.use('/auth', require('./routes/authRoute')(authCtrl));
