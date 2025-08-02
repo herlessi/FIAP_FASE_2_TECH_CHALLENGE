@@ -76,6 +76,8 @@ const paymentrepo:IRepository = new PaymentRepositoryPG();
 const paymentctrl:PaymentController = new PaymentController(paymentrepo)
 app.use('/payment',require('./routes/paymentRoute')(paymentctrl,authCtrl));
 
+app.use('/webhook/payment',require('./routes/webhookPayment')(paymentctrl,authCtrl));
+
 // orderrepo = aproveitando o repositorio do mesmo contexto
 const prodNotification:INotification = new SenderEmail()
 const prodctrl:ProductionController = new ProductionController(orderrepo,prodNotification)

@@ -29,8 +29,8 @@ export default class PaymentSaveService implements IService<Object,Promise<Array
                     
                 }else{
                     reject({
-                        code:400,
-                        message:'Não foi possivel concluir o pagamento'
+                        code:200,
+                        message:'Pagamento Registrado'
                     })
                 }
             }).catch(err =>{

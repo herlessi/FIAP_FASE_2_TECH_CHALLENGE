@@ -1,6 +1,7 @@
 import IRepository from "../../core/interfaces/IRepository";
 import PaymentOrderListService from "../../core/usecases/orderMaganer/PaymentOrderListService";
 import PaymentSaveService from "../../core/usecases/orderMaganer/PaymentSaveService";
+import WebHookPaymentNotificationSaveService from "../../core/usecases/webHook/WebHookPaymentNotificationSaveService";
 
 export default class PaymentController{
 
@@ -32,7 +33,7 @@ export default class PaymentController{
         return retorno
     }
 
-       
+        
    
 
 }

@@ -6,7 +6,7 @@ const express = require('express')
 const router = express.Router()
 
 let customerController:CustomerController;
-let authController:authController;
+let authController:AuthController;
 
 router.post('/', async (req:Request, res:Response) => {
    let retorno = await customerController.save(req) 
