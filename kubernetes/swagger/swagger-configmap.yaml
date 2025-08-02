@@ -26,6 +26,20 @@ data:
       description: API de Teste
 
     paths:
+      /health:
+        get:
+          summary: health checker
+          tags:
+            - Health
+          security:
+            - auth: []
+          responses:
+            200:
+              description: Sucesso
+              content:
+                application/json:
+                  schema:
+                    type: object
       /auth/login:
         post:
           summary: Login por CPF
@@ -120,53 +134,6 @@ data:
                 application/json:
                   schema:
                     type: object
-      /order:
-        get:
-          summary: Recupera todos os pedidos
-          tags:
-            - Order
-          security:
-            - auth: []
-          responses:
-            200:
-              description: Sucesso
-              content:
-                application/json:
-                  schema:
-                    type: object
-        post:
-          summary: Cria um novo pedido
-          tags:
-            - Order
-          security:
-            - auth: []
-          requestBody:
-            content:
-              application/json:
-                schema:
-                  type: object
-                  properties:
-                    customerId:
-                      type: string
-                      example: "12345678909"
-                    items:
-                      type: array
-                      items:
-                        type: object
-                        properties:
-                          productId:
-                            type: string
-                            example: "prod123"
-                          quantity:
-                            type: integer
-                            example: 2
-          responses:
-            200:
-              description: Sucesso
-              content:
-                application/json:
-                  schema:
-                    type: object
       /order/categories:
         get:
           summary: Recupera todas as categorias de pedidos
@@ -225,7 +192,7 @@ data:
                     type: object
       /order/cart/addproduct:
         post:
-            summary: Adiciona um produto no carrinho
+            summary: Adiciona um produto no carrinho - id do usuario é extraido do token
             tags:
               - Order
             requestBody:
@@ -334,6 +301,27 @@ data:
                   application/json:
                     schema:
                       type: object
+      /order/user/{fl_status}:
+        get:
+          summary: Recupera todos os pedidos do cliente por status
+          tags:
+            - Order
+          parameters:
+            - name: fl_status
+              in: path
+              required: true
+              schema:
+                type: number
+              description: Id Status da Ordem
+          security:
+            - auth: []
+          responses:
+            200:
+              description: Sucesso
+              content:
+                application/json:
+                  schema:
+                    type: object
       /payment/checkout/negado:
         post:
             summary: Simula pagamento Negado

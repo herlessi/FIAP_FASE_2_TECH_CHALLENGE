@@ -53,11 +53,11 @@ app.use(bodyParser.json());
 app.use(bodyParser.urlencoded({ extended: true }));
 
 // Rotas
-app.use('/health', require('./routes/health'));
+app.use('/health', require('./routes/health')());
 
 const authrepo:IRepository = new CustomerRepositoryPG()
 const authCtrl:AuthController = new AuthController(authrepo)
-app.use('/auth', require('./routes/authRoute')(authCtrl));
+app.use('/auth',   require('./routes/authRoute')(authCtrl));
 
 const adminauthrepo:IRepository = new AdminRepositoryPG()
 const adminAuthCtrl:AdminAuthController = new AdminAuthController(adminauthrepo)

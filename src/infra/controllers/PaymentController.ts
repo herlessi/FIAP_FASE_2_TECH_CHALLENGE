@@ -1,4 +1,5 @@
 import IRepository from "../../core/interfaces/IRepository";
+import PaymentOrderListService from "../../core/usecases/orderMaganer/PaymentOrderListService";
 import PaymentSaveService from "../../core/usecases/orderMaganer/PaymentSaveService";
 
 export default class PaymentController{
@@ -16,6 +17,17 @@ export default class PaymentController{
         }
         
         const paymentSaveService = new PaymentSaveService(this.repo)
+        let retorno =  await paymentSaveService.execute(data).then(res => res).catch(err => err)
+        return retorno
+    }
+
+    public async listPaymentOrder(req:Request):any{
+        let data = {}
+        if(req.params) {
+            data = req.params
+        }
+        
+        const paymentSaveService = new PaymentOrderListService(this.repo)
         let retorno =  await paymentSaveService.execute(data).then(res => res).catch(err => err)
         return retorno
     }

@@ -6,3 +6,4 @@ data:
   POSTGRES_DB: fiap_loja
   POSTGRES_USER: postgres
   POSTGRES_HOST: database-fiap-fase2
+  POSTGRES_PORT: '5432'

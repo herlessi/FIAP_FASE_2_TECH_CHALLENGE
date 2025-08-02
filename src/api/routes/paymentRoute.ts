@@ -26,6 +26,11 @@ router.post('/checkout/negado', async (req:Request, res:Response) => {
    res.status(retorno.code).json(retorno.message)
 });
 
+router.get('/order/:order_id', async (req:Request, res:Response) => {
+   let retorno = await paymentController.listPaymentOrder(req) 
+   res.status(retorno.code).json(retorno.message)
+});
+
 
 
 

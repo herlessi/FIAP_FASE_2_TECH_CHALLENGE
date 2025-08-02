@@ -28,6 +28,20 @@ export default class PaymentRepositoryPG implements IPaymentRepository{
 
     }
 
+    getPaymentOrderListService(data:Object): Promise<Array<Object>> {
+
+        return new Promise((resolve, reject) => {
+            this.dbpg('order_payments').select('*').where({order_id: data.order_id})
+            .then((rows: any) => {
+                resolve(Array.from(rows));
+            }).catch((error: any) => {
+                console.error("Error listing products by category:", error); 
+                reject(false)
+            });
+        })
+
+    }
+
     
  
 }

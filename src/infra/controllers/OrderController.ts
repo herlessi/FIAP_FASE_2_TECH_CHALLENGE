@@ -7,6 +7,7 @@ import OrderProductByCategoryListService from "../../core/usecases/orderMaganer/
 import OrderProductByIdListService from "../../core/usecases/orderMaganer/OrderProductByIdListService";
 import ProductsFromOrderService from "../../core/usecases/orderMaganer/ProductsFromOrderService";
 import RemoveProductToOrderService from "../../core/usecases/orderMaganer/RemoveProductToOrderService";
+import UserOrdersByStatus from "../../core/usecases/orderMaganer/UserOrdersByStatus";
 
 export default class OrderController{
 
@@ -59,6 +60,23 @@ export default class OrderController{
         
         const orderProductsbyIdListService = new OrderProductByIdListService(this.repo)
         let retorno = await orderProductsbyIdListService.execute(data)
+        return retorno
+    }
+
+    public async listUserOrderByStatus(req:Request):any{
+
+        let data = {}
+        if(req?.params?.fl_status) {
+            data = {"order.fl_status":req.params.fl_status,customer_id:req.tokeninfo.id}
+        }else{
+            return {
+                status: 400,
+                message: "Categoria não informada"
+            }
+        }
+        
+        const userOrdersByStatus = new UserOrdersByStatus(this.repo)
+        let retorno = await userOrdersByStatus.execute(data)
         return retorno
     }
 

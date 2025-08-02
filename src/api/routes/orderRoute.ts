@@ -24,6 +24,11 @@ router.get('/categories/:category_id/products', async (req:Request, res:Response
    res.status(200).json(retorno)
 });
 
+router.get('/user/:fl_status', async (req:Request, res:Response) => {
+   let retorno = await orderController.listUserOrderByStatus(req) 
+   res.status(200).json(retorno)
+});
+
 router.get('/categories/products/:product_id', async (req:Request, res:Response) => {
    let retorno = await orderController.listProductById(req) 
    res.status(200).json(retorno)

@@ -9,7 +9,7 @@ export default class CustomerRepositoryPG implements IRepository{
     private dbpg = require('knex')(config.desenvolvimento);
 
     save(user:AUser): Promise<Array<Object>> {
-        console.log('config.desenvolvimento>>>> save >>> ',config.desenvolvimento)
+        
         let obj = Helper.cleanObject(user)
 
         return new Promise((resolve, reject) => {
