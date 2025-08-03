@@ -68,8 +68,9 @@ https://miro.com/app/board/uXjVJXzJbIc=/?share_link_id=842159243119
 - Backend: http://localhost:31200/
 - Banco: localhost:31100
 
-## No knexfile 
-1. atualmente está como host "banco" mas pode ser alterado para localhost 
+## Como executar o teste do HPA para autoscaling
+1. Foi disponibilizado um arquito na raiz do projeto chmado testehpa.js para ser executado utilizando o k6
+2. Com o K6 instalado basta executar o comando k6 run testehpa.js
 
 ## Serviços:
 - Swagger: http://localhost:31300/
