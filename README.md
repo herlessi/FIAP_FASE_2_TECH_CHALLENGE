@@ -43,14 +43,14 @@ Vídeo de Apresentação do youtube
 https://youtu.be/kWt2huRdhoY
 
 ## Desenho da Arquitetura para a Fase 2
-Desenho da Arquitetura - Fase 2
-### https://miro.com/app/board/uXjVJXzf-kI=/?share_link_id=566178651588
+### Desenho da Arquitetura - Fase 2
+https://miro.com/app/board/uXjVJXzf-kI=/?share_link_id=566178651588
 
 ## Diagramas do Negócio Atualizado para a Fase 2
 ### Event Storming
 https://miro.com/app/board/uXjVJXzJbJo=/?share_link_id=338168021210
 
-Storytelling
+### Storytelling
 https://miro.com/app/board/uXjVJXzJbIc=/?share_link_id=842159243119
 
 
