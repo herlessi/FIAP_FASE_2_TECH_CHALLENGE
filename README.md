@@ -43,15 +43,17 @@ Vídeo de Apresentação do youtube
 https://youtu.be/kWt2huRdhoY
 
 ## Desenho da Arquitetura para a Fase 2
-Desenho da Arquitetura
-URL aqui
+Desenho da Arquitetura - Fase 2
+[https://miro.com/app/board/uXjVJXzf-kI=/?share_link_id=566178651588]
 
-## Diagramas da Fase 1
-Storytelling
-https://miro.com/app/board/uXjVIGJeGzM=/?share_link_id=664932554252
-
+## Diagramas do Negócio Atualizado para a Fase 2
 Event Storming
-https://miro.com/app/board/uXjVI0-L25c=/?share_link_id=612145918677
+https://miro.com/app/board/uXjVJXzJbJo=/?share_link_id=338168021210
+
+Storytelling
+https://miro.com/app/board/uXjVJXzJbIc=/?share_link_id=842159243119
+
+
 
 
 ## Como Executar
@@ -76,3 +78,12 @@ https://miro.com/app/board/uXjVI0-L25c=/?share_link_id=612145918677
 ## Licença
 
 Este projeto é apenas para fins acadêmicos.
+
+
+
+só para usar como referencia para os designs
+https://elogroup.com/wp-content/uploads/2023/06/kubernetes-case2-980x1024.png
+https://www.alachisoft.com/resources/videos/ncache-azure-kubernetes-service/images/using-ncache-in-azure-kubernetes-service-aks.png
+https://creately.com/pt/lp/ferramenta-de-diagrama-de-arquitetura-kubernetes/
+https://ebasso.net/wp/wp-content/uploads/2020/06/Untitled-Diagram-3.png
+https://svg.template.creately.com/i1XRWu0exvB
