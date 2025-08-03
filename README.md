@@ -38,15 +38,15 @@ https://miro.com/app/board/uXjVI0-L25c=/?share_link_id=612145918677
 
 
 ## Como Executar
-1. Como docker instalado na sua maquina, execute: "docker compose up -d" e todos os componentes serão executados e ficarão prontos para ser usado
+1. Com o Docker Desktop Instalado na sua maquina, execute: "docker compose up -d" e todos os componentes serão executados e ficarão prontos para ser usado
 2. A api node será responsavel por criar o base de dados fiap_loja, essa execução acontecerá 10 segundo apos a api subir.
 
 ## No knexfile 
 1. atualmente está como host "banco" mas pode ser alterado para localhost 
 
 ## Serviços:
-- Swagger: http://localhost:8081/swagger/
-- Backend: http://localhost:8080
+- Swagger: http://localhost:31300/
+- Backend: http://localhost:31200/
 - Banco: fiap_loja (será criado automaticamente pela api 10 segundos apos a inicialização)
 
 
