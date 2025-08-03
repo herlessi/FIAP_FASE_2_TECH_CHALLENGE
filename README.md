@@ -8,14 +8,14 @@ O objetivo do projeto é aplicar os conhecimentos adquiridos durante o curso em 
 ## Estrutura
 
 - Swagger: Documentação do projeto
-- Códigos-fonte em Arquitetura Limpa
+- Código fonte em Arquitetura Limpa
 - Banco de dados Postgres
 - Foi criado um script de iniciação do banco de dados que roda automaticamente 10 segundo apos o deploy do backend.
 - Docker para criação da imagem
 - Kubernetes orquestrando os container dos serviços de Backend, Banco de Dados e Swagger.
 - A aplicação demora cerca de 1 minuto para ficar completamente online devido ao banco de dados e up dos PODs
 - Todos os componentes do projetos são iniciados usando Kubernetes e levarão cerca de 1 minuto para todos os itens estarem devidamente online
-- Estrutura da gestão do Kubernetes para orquestração dos containers:
+- Estrutura do Kubernetes para orquestração dos containers:
     - Arquivos de Deployments para construição dos Pods
     - Arquivos de Services para os Pods
     - Arquivos de ConfigMaps para gestão das variaveis de ambientes não sensiveis.
@@ -42,7 +42,11 @@ O objetivo do projeto é aplicar os conhecimentos adquiridos durante o curso em 
 Vídeo de Apresentação do youtube
 https://youtu.be/kWt2huRdhoY
 
-## Diagramas
+## Desenho da Arquitetura para a Fase 2
+Desenho da Arquitetura
+URL aqui
+
+## Diagramas da Fase 1
 Storytelling
 https://miro.com/app/board/uXjVIGJeGzM=/?share_link_id=664932554252
 
