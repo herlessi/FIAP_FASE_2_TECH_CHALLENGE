@@ -1,0 +1,30 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: swagger-deployment
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: swagger-deployment
+  template:
+    metadata:
+      labels:
+        app: swagger-deployment
+    spec:
+      containers:
+        - name: swagger-deployment
+          image: swaggerapi/swagger-ui
+          ports:
+            - containerPort: 8080
+          env:
+            - name: SWAGGER_JSON
+              value: /mnt/openapi/openapi.yaml
+          volumeMounts:
+            - name: openapi-volume
+              mountPath: /mnt/openapi
+              readOnly: true
+      volumes:
+        - name: openapi-volume
+          configMap:
+            name: swagger-config
