@@ -56,9 +56,17 @@ https://miro.com/app/board/uXjVJXzJbIc=/?share_link_id=842159243119
 
 
 
-## Como Executar
-1. Com o Docker Desktop Instalado na sua maquina, execute: "docker compose up -d" e todos os componentes serão executados e ficarão prontos para ser usado
-2. A api node será responsavel por criar o base de dados fiap_loja, essa execução acontecerá 10 segundo apos a api subir.
+## Como Executar a aplicação:
+1. Inicie o Docker Desktop Instalado na sua maquina e o permita a execução do kubernetes 
+2. Inicie os serviços utilizando o kubectl
+- kubectl apply -f kubernetes/hpa/
+- kubectl apply -f kubernetes/database/
+- kubectl apply -f kubernetes/backend/
+- kubectl apply -f kubernetes/swagger/
+2. Apos alguns segundos a aplicação já está disponivel nos endereços a seguir:.
+- Swagger: http://localhost:31300/
+- Backend: http://localhost:31200/
+- Banco: localhost:31100
 
 ## No knexfile 
 1. atualmente está como host "banco" mas pode ser alterado para localhost 
@@ -66,7 +74,8 @@ https://miro.com/app/board/uXjVJXzJbIc=/?share_link_id=842159243119
 ## Serviços:
 - Swagger: http://localhost:31300/
 - Backend: http://localhost:31200/
-- Banco: fiap_loja (será criado automaticamente pela api 10 segundos apos a inicialização)
+- Banco: localhost:31100
+fiap_loja (será criado automaticamente pela api 10 segundos apos a inicialização)
 
 
 ## Autores
