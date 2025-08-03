@@ -69,17 +69,18 @@ https://miro.com/app/board/uXjVJXzJbIc=/?share_link_id=842159243119
 - Banco: localhost:31100
 
 ## Como executar o teste do HPA para autoscaling
-1. Foi disponibilizado um arquito na raiz do projeto chmado testehpa.js para ser executado utilizando o k6
-2. Com o K6 instalado basta executar o comando k6 run testehpa.js
+1. Foi disponibilizado um arquivo na raiz do projeto chamado "testehpa.js" para ser executado utilizando o k6
+2. Com o K6 instalado basta executar o comando: k6 run testehpa.js
 
 ## Serviços:
 - Swagger: http://localhost:31300/
 - Backend: http://localhost:31200/
 - Banco: localhost:31100
-fiap_loja (será criado automaticamente pela api 10 segundos apos a inicialização)
+
+O banco fiap_loja (será criado automaticamente pela api 10 segundos apos a inicialização)
 
 
-## Autores
+## Autor
 - Nome: Herlessi Nogueira
 - Email: herlessi@gmail.com
 - Discord: herlessi
@@ -88,12 +89,3 @@ fiap_loja (será criado automaticamente pela api 10 segundos apos a inicializaç
 ## Licença
 
 Este projeto é apenas para fins acadêmicos.
-
-
-
-só para usar como referencia para os designs
-https://elogroup.com/wp-content/uploads/2023/06/kubernetes-case2-980x1024.png
-https://www.alachisoft.com/resources/videos/ncache-azure-kubernetes-service/images/using-ncache-in-azure-kubernetes-service-aks.png
-https://creately.com/pt/lp/ferramenta-de-diagrama-de-arquitetura-kubernetes/
-https://ebasso.net/wp/wp-content/uploads/2020/06/Untitled-Diagram-3.png
-https://svg.template.creately.com/i1XRWu0exvB
