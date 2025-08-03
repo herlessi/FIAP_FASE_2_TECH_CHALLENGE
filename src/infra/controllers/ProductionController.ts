@@ -38,12 +38,12 @@ export default class ProductionController{
         if(req.query) {
             data = req.query
         }
-        if(!data.fl_status){
-            return {
-                status: 400,
-                message: "fl_status não informados"
-            }
-        }
+        // if(!data.fl_status){
+        //     return {
+        //         status: 400,
+        //         message: "fl_status não informados"
+        //     }
+        // }
         
         const orderListService = new OrderListService(this.repo)
         let retorno = await orderListService.execute({fl_status:data.fl_status})

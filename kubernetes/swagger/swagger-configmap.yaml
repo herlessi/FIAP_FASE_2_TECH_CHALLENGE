@@ -26,6 +26,18 @@ data:
       description: API de Teste
 
     paths:
+      /webhook/payment:
+        get:
+          summary: Webhook para notificações de pagamento
+          tags:
+            - Webhook
+          responses:
+            200:
+              description: Sucesso
+              content:
+                application/json:
+                  schema:
+                    type: object
       /health:
         get:
           summary: health checker
@@ -404,11 +416,12 @@ data:
           parameters:
             - name: fl_status
               in: query
-              required: true
               schema:
                 type: number
-              description: ID da Ordem de Pedido
-              summary: 1	Registrado, 2	Pago, 3	Recebido, 4	Em Preparação, 5 Pronto, 6 Finalizado, 7 Cancelado
+              description: |
+                ID do Status do Pedido:
+
+                1-Registrado, 2-Pago, 3-Recebido, 4-Em Preparação, 5-Pronto, 6-Finalizado, 7-Cancelado
           security:
             - auth: []
           responses:

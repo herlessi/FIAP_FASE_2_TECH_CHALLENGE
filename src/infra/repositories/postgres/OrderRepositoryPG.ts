@@ -193,15 +193,27 @@ export default class OrderRepositoryPG implements IOrderRepository{
         return new Promise((resolve, reject) => {
 
             let obj = Helper.cleanObject(data)
-            this.dbpg('order')
-                .join('customer','customer.id','order.customer_id')
-            .select('order.*','customer.name','customer.email').where(obj)
-            .then((rows: any) => {
-                resolve(Array.from(rows));
-            }).catch((error: any) => {
-                console.error("Error listing products by category:", error); 
-                reject(false)
-            });
+            if(obj['order.fl_status']){
+                this.dbpg('order')
+                    .join('customer','customer.id','order.customer_id')
+                .select('order.*','customer.name','customer.email').where(obj)
+                .then((rows: any) => {
+                    resolve(Array.from(rows));
+                }).catch((error: any) => {
+                    console.error("Error listing products by category:", error); 
+                    reject(false)
+                });
+            }else{
+                this.dbpg('order')
+                    .join('customer','customer.id','order.customer_id')
+                .select('order.*','customer.name','customer.email').whereRaw('"order".fl_status in (3,4,5)').orderByRaw('"order".fl_status desc')
+                .then((rows: any) => {
+                    resolve(Array.from(rows));
+                }).catch((error: any) => {
+                    console.error("Error listing products by category:", error); 
+                    reject(false)
+                });
+            }
         })
     }
     
