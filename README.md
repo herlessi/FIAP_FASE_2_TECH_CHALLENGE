@@ -2,17 +2,27 @@
 
 ## Sobre o Projeto
 
-Este repositório contém o Trabalho de Conclusão da Fase 1 do curso de Pós-Graduação da FIAP. O objetivo do projeto é aplicar os conhecimentos adquiridos durante o curso em um desafio prático, envolvendo análise, desenvolvimento e documentação de uma solução tecnológica.
+Este repositório contém o Trabalho de Conclusão da Fase 2 do curso de Pós-Graduação de Arquitetura de Software da FIAP - 2025. 
+O objetivo do projeto é aplicar os conhecimentos adquiridos durante o curso em um desafio prático, envolvendo análise, desenvolvimento e documentação de uma solução tecnológica.
 
 ## Estrutura
 
 - Swagger: Documentação do projeto
-- Códigos-fonte em Arquitetura Hexagonal
+- Códigos-fonte em Arquitetura Limpa
 - Banco de dados Postgres
 - Foi criado um script de iniciação do banco de dados que roda automaticamente 10 segundo apos o deploy do backend.
-- Docker
-- A aplicação demora cerca de 1 minuto para ficar completamente online devido ao banco e criação automatica do banco
-- Todos os componentes do projetos são iniciados usando docker compose e levarão cerca de 1 minuto para todos os itens estarem devidamente online
+- Docker para criação da imagem
+- Kubernetes orquestrando os container dos serviços de Backend, Banco de Dados e Swagger.
+- A aplicação demora cerca de 1 minuto para ficar completamente online devido ao banco de dados e up dos PODs
+- Todos os componentes do projetos são iniciados usando Kubernetes e levarão cerca de 1 minuto para todos os itens estarem devidamente online
+- Estrutura da gestão do Kubernetes para orquestração dos containers:
+    - Arquivos de Deployments para construição dos Pods
+    - Arquivos de Services para os Pods
+    - Arquivos de ConfigMaps para gestão das variaveis de ambientes não sensiveis.
+    - Arquivos de Secrets para gestão das variaveis sensiveis.
+    - Arquivo de Volumes PV e PVC
+    - Arquivo para criação do servico de Metrics
+    - Arquivo HPA para Scaling Up e Scaling Down
 - Mais instruções na seção "Como Executar"
 
 ## Tecnologias Utilizadas
@@ -24,6 +34,9 @@ Este repositório contém o Trabalho de Conclusão da Fase 1 do curso de Pós-Gr
 - Knex
 - Docker
 - Swagger
+- Kubernetes
+- Arquitetura Limpa
+- WebHook
 
 ## Videos
 Vídeo de Apresentação do youtube
