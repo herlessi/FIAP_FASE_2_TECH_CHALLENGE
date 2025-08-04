@@ -27,10 +27,40 @@ data:
 
     paths:
       /webhook/payment:
-        get:
+        post:
           summary: Webhook para notificações de pagamento
           tags:
             - Webhook
+          requestBody:
+              content:
+                application/json:
+                  schema:
+                    type: object
+                    properties:
+                      order_id:
+                        type: number
+                        example: 1
+                      payment_id:
+                        type: number
+                        example: 1
+                      payment_status:
+                        type: string
+                        example: "pago"
+                      # customer_id:
+                      #   type: number
+                      #   example: 1
+                      card_number:
+                        type: string
+                        example: "1111111111111111"
+                      month_expires:
+                        type: string
+                        example: "10"
+                      year_expires:
+                        type: string
+                        example: "25"
+                      cvv_expires:
+                        type: string
+                        example: "123"
           responses:
             200:
               description: Sucesso
