@@ -43,7 +43,7 @@ O objetivo do projeto é aplicar os conhecimentos adquiridos durante o curso em 
 https://youtu.be/nmYDOK4xJO0
 
 ## Desenho da Arquitetura para a Fase 2
-### Desenho da Arquitetura - Fase 2
+### Não foi uma materia da fase 2 desenho de arquitetura
 https://miro.com/app/board/uXjVJXzf-kI=/?share_link_id=566178651588
 
 ## Diagramas do Negócio Atualizado para a Fase 2
